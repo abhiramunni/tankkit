@@ -1,0 +1,13 @@
+TankKit — file manifest
+index.html          the whole app (single file, localStorage only)
+tankkit-hero.webp   AI-generated hero photograph (Ken Burns drift)
+tankkit-flatlay.webp AI-generated flat-lay photograph
+qa-test.js          headless jsdom QA suite (50 assertions)
+favicon.svg         tank-and-fish mark
+404.html            friendly not-found page
+robots.txt          crawler rules
+sitemap.xml         sitemap
+.nojekyll           serve files as-is on GitHub Pages
+LICENSE             MIT
+README.md           this project, explained
+CHANGELOG.md        release notes
