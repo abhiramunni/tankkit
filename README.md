@@ -86,3 +86,6 @@ TankKit is a planning aid using common beginner guidelines, not veterinary
 advice. A sick fish deserves a good local aquarium shop or an aquatic vet.
 Prices are rough estimates; always follow the label on your own water
 conditioner.
+
+
+Built as one of three helpful web apps shipped on 2026-12-18.
