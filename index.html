@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TankKit — A Calm Home Aquarium, Planned Properly</title>
+<meta name="description" content="Size your tank, stock it without overcrowding, and keep the water right. Free, no signup, saved only on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf3e7;--paper:#fffaf0;--ink:#2b1a10;--muted:#7a5c48;--bronze:#a9712f;--amber:#e8a33d;--gold:#c98f2d;--terra:#c05b2e;--deep:#173f3a;--deep2:#0f2c29;--line:#e7d6bd;--good:#2e7d5b;--warn:#b7791f;--bad:#b3402a;--shadow:0 18px 45px rgba(60,35,10,.16);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#0d2a27,#173f3a 55%,#2b1a10);color:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s,visibility .6s;overflow:hidden}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .logo{width:92px;height:92px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+#introTitle{font-size:clamp(44px,9vw,84px);font-weight:900;letter-spacing:-.02em}
+#introTitle span{display:inline-block;opacity:0;transform:translateY(26px);animation:rise .7s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{color:#f3d9ae;font-weight:600}
+#introBar{width:min(320px,70vw);height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+#introBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ffe1a8);border-radius:99px;animation:fill 3.4s linear forwards}
+@keyframes fill{to{width:100%}}
+#intro small{opacity:.75}
+.bubble{position:absolute;bottom:-30px;border-radius:50%;border:2px solid rgba(255,240,210,.5);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),transparent 55%);animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) translateX(24px)}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:900;font-size:24px}
+.brand svg{width:36px;height:36px}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:99px}
+nav a:hover{background:#f1e2c8}
+main{max-width:1180px;margin:auto;padding:0 18px 70px}
+/* hero = glass tank */
+.hero{margin-top:22px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:var(--deep2);color:#fff7e8}
+.heroImg{width:100%;height:520px;object-fit:cover;display:block;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translateX(-1.5%)}}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,32,29,.88),rgba(13,32,29,.45) 55%,transparent),linear-gradient(0deg,rgba(43,26,16,.65),transparent 45%)}
+#bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.heroTxt{position:absolute;left:0;top:0;padding:clamp(24px,5vw,54px);max-width:640px}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800;color:var(--amber)}
+.heroTxt h1{font-size:clamp(38px,6.4vw,68px);line-height:1.02;font-weight:900;margin:10px 0 14px}
+.heroTxt p{color:#f7e7cb;font-size:17px;max-width:520px}
+.verdict{position:absolute;right:22px;bottom:22px;background:rgba(255,250,240,.96);color:var(--ink);border-radius:20px;padding:18px 20px;width:min(340px,calc(100% - 44px));box-shadow:var(--shadow)}
+.verdict .lab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.verdict .big{font-family:Fraunces,serif;font-size:34px;font-weight:900;line-height:1.1}
+.meter{height:12px;background:#efe0c6;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--good),var(--amber),var(--bad));transition:width .6s}
+.verdict small{color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(60,35,10,.07)}
+.stat b{font-family:Fraunces,serif;font-size:28px;display:block}
+.stat span{color:var(--muted);font-size:13px;font-weight:700}
+/* depth layers */
+.layer{margin-top:54px;position:relative}
+.layerHead{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.depth{font-family:Fraunces,serif;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--bronze),var(--terra));padding:6px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 20px rgba(160,90,30,.35)}
+.layerHead h2{font-size:clamp(28px,4.4vw,42px);font-weight:900}
+.helper{color:var(--muted);max-width:760px;margin-bottom:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 12px 32px rgba(60,35,10,.08)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+label.f{display:block;font-weight:800;font-size:13px;margin-bottom:6px}
+label.f span{color:var(--muted);font-weight:600}
+input[type=number],input[type=text],input[type=date],select{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--bronze)}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sliders output{font-family:Fraunces,serif;font-weight:900;font-size:22px}
+.outRows{display:grid;gap:0}
+.outRow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.outRow:last-child{border-bottom:0}
+.outRow b{font-family:Fraunces,serif;font-size:19px;text-align:right}
+.outRow small{display:block;color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.pill.good{background:#e2f2e8;color:var(--good)}.pill.warn{background:#fbf0d3;color:var(--warn)}.pill.bad{background:#fbe3dc;color:var(--bad)}
+.btn{background:linear-gradient(135deg,var(--bronze),var(--terra));color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:800;box-shadow:0 10px 24px rgba(160,90,30,.3);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:14px}
+.rowBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* species */
+.species{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sp{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .2s,box-shadow .2s}
+.sp:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.sp:nth-child(3n+2){transform:translateY(10px)}
+.sp:nth-child(3n+2):hover{transform:translateY(6px)}
+.sp h3{font-size:19px}
+.sp .meta{color:var(--muted);font-size:13px;font-weight:600;margin:4px 0 10px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:19px;font-weight:800;line-height:1}
+.stepper button:hover{border-color:var(--bronze);color:var(--bronze)}
+.stepper b{font-family:Fraunces,serif;font-size:22px;min-width:30px;text-align:center}
+.warnList{list-style:none;display:grid;gap:10px;margin-top:14px}
+.warnList li{background:#fff7e8;border-left:5px solid var(--amber);border-radius:12px;padding:12px 16px;font-weight:600}
+.warnList li.bad{background:#fdf0ec;border-color:var(--bad)}
+.warnList li.good{background:#eef7f1;border-color:var(--good)}
+/* checklist + tables */
+.check{list-style:none;display:grid;gap:8px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--bronze);flex:none}
+.check .done{text-decoration:line-through;color:var(--muted)}
+.check b{margin-left:auto;white-space:nowrap;font-family:Fraunces,serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.flatImg{width:100%;height:300px;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow);animation:kenburns 26s ease-in-out infinite alternate}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+details+details{margin-top:10px}
+summary{font-family:Fraunces,serif;font-weight:700;font-size:18px;cursor:pointer}
+details p{color:var(--muted);margin-top:8px}
+.ringWrap{display:flex;align-items:center;gap:18px}
+footer{border-top:1px solid var(--line);padding:28px 18px;text-align:center;color:var(--muted);font-weight:600}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff7e8;padding:13px 22px;border-radius:99px;font-weight:700;z-index:80;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#coach{position:fixed;inset:auto 18px 18px auto;z-index:70;background:var(--paper);border:2px solid var(--amber);border-radius:20px;padding:20px;width:min(340px,calc(100vw - 36px));box-shadow:var(--shadow)}
+#coach h3{margin-bottom:6px}#coach p{color:var(--muted);font-size:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.grid2,.grid3,.species,.stats,.sliders{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.heroImg{height:560px}.sp:nth-child(3n+2){transform:none}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="18" width="84" height="62" rx="8" fill="none" stroke="#e8a33d" stroke-width="5"/><path d="M8 34 Q25 26 42 34 T76 34 T92 34" fill="none" stroke="#ffe1a8" stroke-width="4"/><path d="M28 58 Q42 46 58 58 Q42 70 28 58Z" fill="#e8a33d"/><circle cx="50" cy="56" r="3" fill="#2b1a10"/><path d="M58 58 L70 50 L70 66Z" fill="#c05b2e"/><circle cx="34" cy="44" r="3" fill="#ffe1a8"/><circle cx="42" cy="40" r="2" fill="#ffe1a8"/></svg>
+  <div id="introTitle" aria-label="TankKit"></div>
+  <p>A calm home aquarium, planned properly.</p>
+  <div id="introBar"><i></i></div>
+  <small>Tap anywhere to skip</small>
+</div>
+
+<header><div class="hwrap">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="18" width="84" height="62" rx="8" fill="none" stroke="#a9712f" stroke-width="6"/><path d="M28 58 Q42 46 58 58 Q42 70 28 58Z" fill="#e8a33d"/><path d="M58 58 L70 50 L70 66Z" fill="#c05b2e"/></svg>TankKit</div>
+  <nav><a href="#size">Size</a><a href="#stock">Stock</a><a href="#water">Water</a><a href="#feed">Feed</a><a href="#setup">Setup</a><a href="#guides">Guides</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <img class="heroImg" src="tankkit-hero.webp" alt="A planted home aquarium glowing in golden-hour light" onerror="this.style.display='none'">
+  <div class="heroShade"></div><canvas id="bubbles"></canvas>
+  <div class="heroTxt">
+    <div class="kicker">Freshwater, done kindly</div>
+    <h1>Fish do not need a bigger tank. They need the right one.</h1>
+    <p>Measure your glass, choose fish that actually fit together, and keep the water sweet — with every number explained in plain words. No signup; everything stays on this device.</p>
+  </div>
+  <div class="verdict" aria-live="polite">
+    <div class="lab">Your tank right now</div>
+    <div class="big" id="heroBig">—</div>
+    <div class="meter"><i id="heroMeter" style="width:0%"></i></div>
+    <small id="heroSmall">Stocking level will appear here.</small>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b id="stLitres">—</b><span>litres of water</span></div>
+  <div class="stat"><b id="stFish">—</b><span>fish planned</span></div>
+  <div class="stat"><b id="stChange">—</b><span>weekly water change</span></div>
+  <div class="stat"><b id="stNext">—</b><span>next change due</span></div>
+</div>
+
+<section class="layer reveal" id="size">
+  <div class="layerHead"><span class="depth">Surface · 0 m</span><h2>Size the glass</h2></div>
+  <p class="helper">Drag to your tank's measurements in centimetres. Bigger water is steadier water — small tanks swing in temperature and chemistry much faster, which is why beginners do better starting at 60 litres or more.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="sliders">
+        <div><label class="f" for="inL">Length <span>(cm)</span></label><output id="outL"></output><input type="range" id="inL" min="25" max="180" step="1"></div>
+        <div><label class="f" for="inW">Width <span>(cm)</span></label><output id="outW"></output><input type="range" id="inW" min="20" max="80" step="1"></div>
+        <div><label class="f" for="inH">Height <span>(cm)</span></label><output id="outH"></output><input type="range" id="inH" min="20" max="80" step="1"></div>
+      </div>
+      <div class="rowBtns" id="presets"></div>
+      <p class="helper" style="margin:14px 0 0">Presets are common shop sizes. Usable water is about 90% of the glass volume once substrate, decor and the gap at the top are counted.</p>
+    </div>
+    <div class="card"><div class="outRows" id="sizeOut"></div></div>
+  </div>
+</section>
+
+<section class="layer reveal" id="stock">
+  <div class="layerHead"><span class="depth">Midwater · 1 m</span><h2>Stock it without crowding</h2></div>
+  <p class="helper">Tap + and − to build your community. TankKit checks adult size, minimum tank, temperature overlap, schooling numbers and tempers — the five things that quietly go wrong in most first tanks.</p>
+  <div class="species" id="speciesGrid"></div>
+  <div class="card" style="margin-top:18px">
+    <div class="ringWrap">
+      <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" fill="none" stroke="#efe0c6" stroke-width="12"/><circle id="stockRing" cx="55" cy="55" r="46" fill="none" stroke="#a9712f" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 55 55)"/><text id="stockRingTxt" x="55" y="62" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="24" fill="#2b1a10">0%</text></svg>
+      <div><h3 class="serif" style="font-size:24px" id="stockHead">Stocking level</h3><p class="helper" style="margin:4px 0 0" id="stockSub"></p></div>
+    </div>
+    <ul class="warnList" id="warnList"></ul>
+  </div>
+</section>
+
+<section class="layer reveal" id="water">
+  <div class="layerHead"><span class="depth">The current · 2 m</span><h2>Keep the water sweet</h2></div>
+  <p class="helper">Fish live in their own toilet, and the filter's friendly bacteria are the plumbing. A weekly partial change plus a simple test log catches trouble days before the fish feel it.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="serif" style="font-size:22px;margin-bottom:10px">Weekly water change</h3>
+      <div class="outRows" id="changeOut"></div>
+      <div class="rowBtns">
+        <button class="btn" id="didChange">I changed the water today</button>
+      </div>
+      <p class="helper" style="margin:12px 0 0">Always match the new water's temperature roughly, and add conditioner before it goes in — chlorine in tap water harms fish and filter bacteria alike.</p>
+    </div>
+    <div class="card">
+      <h3 class="serif" style="font-size:22px;margin-bottom:10px">Log a water test</h3>
+      <div class="sliders" style="grid-template-columns:1fr 1fr">
+        <div><label class="f" for="tPh">pH</label><input type="number" id="tPh" step="0.1" min="4" max="10" value="7.2"></div>
+        <div><label class="f" for="tNh3">Ammonia <span>(ppm)</span></label><input type="number" id="tNh3" step="0.25" min="0" max="8" value="0"></div>
+        <div><label class="f" for="tNo2">Nitrite <span>(ppm)</span></label><input type="number" id="tNo2" step="0.25" min="0" max="8" value="0"></div>
+        <div><label class="f" for="tNo3">Nitrate <span>(ppm)</span></label><input type="number" id="tNo3" step="1" min="0" max="200" value="15"></div>
+      </div>
+      <div class="rowBtns"><button class="btn" id="addTest">Add test</button></div>
+      <div id="testVerdict" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3 class="serif" style="font-size:22px;margin-bottom:8px">Test history</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>pH</th><th>Ammonia</th><th>Nitrite</th><th>Nitrate</th><th>Reading</th><th></th></tr></thead><tbody id="testRows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="layer reveal" id="feed">
+  <div class="layerHead"><span class="depth">Feeding time · 3 m</span><h2>Feed less than you think</h2></div>
+  <p class="helper">Overfeeding is the number-one beginner mistake: uneaten food rots, ammonia spikes, and the water clouds. A fish's stomach is about the size of its eye.</p>
+  <div class="grid2">
+    <div class="card">
+      <label class="f" for="feedMeals">Meals per day</label>
+      <select id="feedMeals"><option value="1">1 meal</option><option value="2">2 meals</option><option value="3">3 small meals (fry / grazers)</option></select>
+      <label class="f" for="fastDay" style="margin-top:16px">Weekly fasting day</label>
+      <select id="fastDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+      <div class="outRows" id="feedOut" style="margin-top:14px"></div>
+    </div>
+    <div>
+      <img class="flatImg" src="tankkit-flatlay.webp" alt="Aquarium care tools, test vials and a notebook in warm light" onerror="this.style.display='none'">
+      <p class="helper" style="margin-top:12px">The two-minute rule: whatever is not eaten in two minutes was too much. Net it out, and feed half as much tomorrow.</p>
+    </div>
+  </div>
+</section>
+
+<section class="layer reveal" id="setup">
+  <div class="layerHead"><span class="depth">Substrate · 4 m</span><h2>Setup checklist &amp; budget</h2></div>
+  <p class="helper">Tick what you already own. Prices are rough Indian shop estimates for a mid-size freshwater setup — your city and brand choices will move them, but the total stops the budget surprising you.</p>
+  <div class="grid2">
+    <div class="card"><ul class="check" id="setupList"></ul></div>
+    <div class="card">
+      <div class="outRows" id="budgetOut"></div>
+      <div class="rowBtns">
+        <button class="btn" id="copyBtn">Copy my tank plan</button>
+        <button class="btn ghost" id="samplesBtn">Remove sample fish</button>
+        <button class="btn ghost" id="eraseBtn">Erase everything</button>
+      </div>
+      <p class="helper" style="margin-top:12px">Your plan is saved only in this browser's local storage. Nothing is uploaded, ever.</p>
+    </div>
+  </div>
+</section>
+
+<section class="layer reveal" id="guides">
+  <div class="layerHead"><span class="depth">The deep end</span><h2>Guides worth reading once</h2></div>
+  <p class="helper">Six short reads that prevent most fish deaths. TankKit is a planner, not a vet — a sick fish deserves a good local aquarium shop or aquatic vet.</p>
+  <div id="guideList"></div>
+</section>
+</main>
+
+<footer>TankKit — planned on your device, kind to your fish.<br>Free forever · No signup · No tracking</footer>
+<div id="toast" role="status"></div>
+<div id="coach" hidden>
+  <h3 class="serif" id="coachTitle"></h3><p id="coachBody"></p>
+  <div class="rowBtns"><button class="btn small" id="coachNext">Next</button><button class="btn ghost small" id="coachSkip">Skip tour</button></div>
+</div>
+
+<script>
+"use strict";
+var SPECIES=[
+ {id:"neon",name:"Neon Tetra",cm:3,min:40,tMin:21,tMax:27,school:6,temper:"peaceful",bio:1,note:"Shimmering schooler; happiest in a group, shy alone."},
+ {id:"guppy",name:"Guppy",cm:5,min:40,tMin:22,tMax:28,school:3,temper:"peaceful",bio:1,note:"Colourful and hardy — and famous for surprise babies."},
+ {id:"platy",name:"Platy",cm:6,min:40,tMin:22,tMax:28,school:3,temper:"peaceful",bio:1,note:"Cheerful livebearer, great first fish."},
+ {id:"molly",name:"Molly",cm:8,min:60,tMin:24,tMax:28,school:3,temper:"peaceful",bio:1.2,note:"Bigger and hungrier than it looks; loves algae to graze."},
+ {id:"danio",name:"Zebra Danio",cm:5,min:40,tMin:18,tMax:26,school:6,temper:"peaceful",bio:1,note:"Fast, hardy, cool-water friendly sprinter."},
+ {id:"barb",name:"Cherry Barb",cm:5,min:40,tMin:23,tMax:27,school:6,temper:"peaceful",bio:1,note:"Gentle red jewel; males colour up in a group."},
+ {id:"cory",name:"Bronze Corydoras",cm:6,min:60,tMin:22,tMax:27,school:4,temper:"peaceful",bio:1,note:"Bottom-dwelling catfish; needs sand or smooth gravel."},
+ {id:"oto",name:"Otocinclus",cm:4,min:40,tMin:21,tMax:27,school:4,temper:"peaceful",bio:.6,note:"Tiny algae grazer; add only to a mature tank."},
+ {id:"shrimp",name:"Cherry Shrimp",cm:3,min:20,tMin:20,tMax:28,school:6,temper:"peaceful",bio:.3,note:"Almost no waste; big fish will eat them."},
+ {id:"betta",name:"Betta",cm:7,min:20,tMin:24,tMax:28,school:1,temper:"territorial",bio:1,note:"One male per tank, ever. Long fins tempt nippers."},
+ {id:"angel",name:"Angelfish",cm:15,min:100,tMin:24,tMax:30,school:2,temper:"semi",bio:1.6,note:"Majestic cichlid that will eat neon-sized tankmates."},
+ {id:"gold",name:"Goldfish",cm:20,min:75,tMin:18,tMax:23,school:1,temper:"peaceful",bio:2.2,note:"A pond fish in disguise: huge, messy, cold-water."}
+];
+var SETUP=[
+ {id:"tank",label:"Glass tank + sturdy stand (level, away from direct sun)",price:4500},
+ {id:"filter",label:"Filter rated for your litres, with sponge + ceramic media",price:1800},
+ {id:"heater",label:"Adjustable heater + separate thermometer",price:900},
+ {id:"light",label:"LED light on a timer (6–8 hours a day)",price:1400},
+ {id:"substrate",label:"Sand or fine gravel, rinsed until water runs clear",price:700},
+ {id:"conditioner",label:"Water conditioner (dechlorinator)",price:350},
+ {id:"testkit",label:"Liquid test kit — ammonia, nitrite, nitrate, pH",price:1600},
+ {id:"plants",label:"Easy live plants or silk plants + a hiding cave",price:800},
+ {id:"food",label:"Quality flakes / micro-pellets + frozen treats",price:450},
+ {id:"tools",label:"Net, gravel siphon, dedicated bucket (never soapy)",price:600},
+ {id:"lid",label:"Lid or cover glass — fish jump more than you think",price:650}
+];
+var GUIDES=[
+ {t:"The nitrogen cycle, in one breath",b:"Fish waste makes ammonia (toxic). Filter bacteria turn it into nitrite (also toxic), then into nitrate (mild, removed by water changes and plants). A new filter needs 3–6 weeks to grow those bacteria. Add fish slowly, test often, and never wash filter media under the tap — rinse it in removed tank water so the bacteria survive."},
+ {t:"Bringing new fish home",b:"Float the sealed bag in the tank for 15 minutes so temperatures match. Then open it, add a cup of tank water every 10 minutes for half an hour, and net the fish in — never pour shop water into your tank. Keep lights low that first evening and skip feeding until tomorrow."},
+ {t:"How much light, really?",b:"Six to eight hours a day is plenty for viewing and easy plants. More light mostly grows algae. A cheap plug timer keeps the rhythm steady, and a tank away from direct sunlight stays far easier to balance."},
+ {t:"Signs your fish are unhappy",b:"Gasping at the surface, clamped fins, hiding all day, white spots, or refusing food all mean act today: test ammonia and nitrite first, do a 30–50% conditioned water change, and check the heater and filter are actually running. Most emergencies are water, not disease."},
+ {t:"Algae is information, not failure",b:"A little green film is normal and even useful. An algae explosion usually means too much light, too much food, or too few water changes. Fix the cause, scrape the glass, and let snails or shrimp help — chemical algaecides treat the symptom and stress the fish."},
+ {t:"Before you buy: three honest questions",b:"How big does it grow as an adult? What temperature does it truly need? Will it eat, chase or out-compete what I already have? If the shop cannot answer all three, wait a day and check. The kindest tank is the one planned before the fish are in the bag."}
+];
+var PRESETS=[{n:"Nano 30×20×20",L:30,W:20,H:20},{n:"Starter 60×30×35",L:60,W:30,H:35},{n:"Family 90×45×45",L:90,W:45,H:45},{n:"Showpiece 120×50×50",L:120,W:50,H:50}];
+var KEY="tankkit-v1";
+function daysAgo(n){var d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+function seed(){return{L:60,W:30,H:35,stock:{neon:6,guppy:3,shrimp:6},tests:[{d:daysAgo(12),ph:7.4,nh3:0.5,no2:0.25,no3:5},{d:daysAgo(5),ph:7.2,nh3:0,no2:0,no3:15}],lastChange:daysAgo(5),owned:{tank:true,filter:true},meals:2,fast:"Wednesday",samples:true,seen:false}}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+if(!S.stock)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return Number(n).toLocaleString("en-IN",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function litres(){return S.L*S.W*S.H/1000}
+function usable(){return litres()*0.9}
+function stockCalc(){
+ var fish=0,cm=0,chosen=[];
+ SPECIES.forEach(function(sp){var n=S.stock[sp.id]||0;if(n>0){fish+=n;cm+=n*sp.cm*sp.bio;chosen.push({sp:sp,n:n})}});
+ var cap=usable(); /* classic guide: ~1 cm of slim fish per usable litre */
+ var pct=cap>0?cm/cap*100:0;
+ return{fish:fish,cm:cm,cap:cap,pct:pct,chosen:chosen};
+}
+function warnings(c){
+ var out=[],L=usable();
+ c.chosen.forEach(function(x){
+  if(L<x.sp.min)out.push({k:"bad",t:x.sp.name+" needs at least "+x.sp.min+" L as an adult — your usable water is about "+fmt(L)+" L."});
+  if(x.sp.school>1&&x.n<x.sp.school)out.push({k:"warn",t:x.sp.name+" is a schooling fish: "+x.n+" will be stressed; "+x.sp.school+" or more lets them relax."});
+ });
+ if(c.chosen.length>1){
+  var lo=Math.max.apply(null,c.chosen.map(function(x){return x.sp.tMin}));
+  var hi=Math.min.apply(null,c.chosen.map(function(x){return x.sp.tMax}));
+  if(lo>hi)out.push({k:"bad",t:"No single temperature suits all of these fish — their comfort ranges do not overlap. Split them into separate tanks."});
+  else out.push({k:"good",t:"Temperature sweet spot for this mix: "+lo+"–"+hi+" °C. Set the heater near the middle, about "+Math.round((lo+hi)/2)+" °C."});
+ }
+ var ids=c.chosen.map(function(x){return x.sp.id});
+ if(ids.indexOf("betta")>=0&&(S.stock.betta||0)>1)out.push({k:"bad",t:"Two male bettas will fight to the death. Keep exactly one."});
+ if(ids.indexOf("angel")>=0&&(ids.indexOf("neon")>=0||ids.indexOf("shrimp")>=0))out.push({k:"bad",t:"Angelfish grow large enough to eat neon tetras and cherry shrimp. That mix ends as lunch."});
+ if(ids.indexOf("gold")>=0&&c.chosen.length>1)out.push({k:"warn",t:"Goldfish are cold-water and very messy; tropical tankmates and goldfish rarely thrive together."});
+ if(c.pct>100)out.push({k:"bad",t:"Overstocked at "+fmt(c.pct)+"% — waste will outrun the filter. Remove fish or upsize the glass."});
+ else if(c.pct>80)out.push({k:"warn",t:"Nearly full at "+fmt(c.pct)+"%. Fine with diligent water changes, but no room for impulse buys."});
+ else if(c.fish>0)out.push({k:"good",t:"Comfortably stocked at "+fmt(c.pct)+"%. Room to grow, literally."});
+ if(c.fish===0)out.push({k:"warn",t:"No fish yet — a planted, cycling tank. Add your first fish only once ammonia and nitrite both read zero."});
+ return out;
+}
+function changePlan(c){
+ var pct=c.pct>100?50:c.pct>80?35:c.pct>50?25:20;
+ var litresOut=usable()*pct/100;
+ return{pct:pct,litres:litresOut,cond:litresOut/10};
+}
+function nextChange(){
+ var d=new Date(S.lastChange+"T00:00:00");d.setDate(d.getDate()+7);
+ var today=new Date();today.setHours(0,0,0,0);
+ var diff=Math.round((d-today)/86400000);
+ return{date:d,diff:diff};
+}
+function testReading(t){
+ if(t.nh3>0)return{k:"bad",t:"Ammonia present — toxic. Change 40% water today, feed lightly, retest tomorrow."};
+ if(t.no2>0)return{k:"bad",t:"Nitrite present — toxic. Change 40% water today; the filter is still maturing."};
+ if(t.no3>40)return{k:"warn",t:"Nitrate high. A bigger weekly change (or more plants) will bring it down."};
+ if(t.ph<6.5||t.ph>7.8)return{k:"warn",t:"pH outside the usual 6.5–7.8 comfort band for these fish. Check your tap water before chasing chemicals."};
+ return{k:"good",t:"Clean and stable. This is what a cycled tank looks like."};
+}
+function heaterWatts(l){var steps=[25,50,75,100,150,200,300,500];for(var i=0;i<steps.length;i++){if(steps[i]>=l)return steps[i]}return 500}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+function row(label,sub,val){return '<div class="outRow"><div>'+label+'<small>'+sub+'</small></div><b>'+val+'</b></div>'}
+function render(){
+ var L=litres(),U=usable(),c=stockCalc(),cp=changePlan(c),nc=nextChange();
+ $("inL").value=S.L;$("inW").value=S.W;$("inH").value=S.H;
+ $("outL").textContent=S.L+" cm";$("outW").textContent=S.W+" cm";$("outH").textContent=S.H+" cm";
+ $("sizeOut").innerHTML=
+  row("Glass volume","Length × width × height ÷ 1000",fmt(L,1)+" L")+
+  row("Usable water","About 90% after substrate and decor",fmt(U,1)+" L · "+fmt(U*0.264,1)+" gal")+
+  row("Filled weight","Water plus glass and substrate — check the stand",fmt(U*1.15+5)+" kg")+
+  row("Heater size","Roughly 1 watt per litre, rounded up",heaterWatts(U)+" W")+
+  row("Filter flow","Turn the water over about 4× an hour",fmt(U*4)+" L/h")+
+  row("Substrate","A 5 cm bed across the footprint",fmt(S.L*S.W*5/1000*1.4,1)+" kg");
+ /* species steppers */
+ document.querySelectorAll("[data-count]").forEach(function(el){el.textContent=S.stock[el.getAttribute("data-count")]||0});
+ var pctR=Math.min(c.pct,100);
+ $("stockRing").style.strokeDashoffset=String(289-289*pctR/100);
+ $("stockRing").style.stroke=c.pct>100?"#b3402a":c.pct>80?"#b7791f":"#2e7d5b";
+ $("stockRingTxt").textContent=fmt(c.pct)+"%";
+ $("stockHead").textContent=c.fish===0?"An empty, cycling tank":fmt(c.fish)+" fish · "+fmt(c.cm,1)+" cm of fish";
+ $("stockSub").textContent="Guide used: about 1 cm of slim adult fish per usable litre ("+fmt(c.cap,1)+" L here), with messy or bulky species counted heavier. It is a starting compass, not a law — behaviour and territory matter too.";
+ $("warnList").innerHTML=warnings(c).map(function(w){return '<li class="'+w.k+'">'+w.t+"</li>"}).join("");
+ /* hero + stats */
+ $("heroBig").textContent=fmt(U)+" litres, "+fmt(c.pct)+"% stocked";
+ $("heroMeter").style.width=pctR+"%";
+ $("heroSmall").textContent=c.pct>100?"Overstocked — the filter cannot keep up.":c.pct>80?"Nearly full. Diligent water changes needed.":c.fish===0?"No fish yet. Cycle first, stock slowly.":"Comfortable. Your fish have room to be fish.";
+ $("stLitres").textContent=fmt(U);
+ $("stFish").textContent=fmt(c.fish);
+ $("stChange").textContent=cp.pct+"% · "+fmt(cp.litres,1)+" L";
+ $("stNext").textContent=nc.diff<0?Math.abs(nc.diff)+"d overdue":nc.diff===0?"Today":nc.diff===1?"Tomorrow":"In "+nc.diff+" days";
+ /* water */
+ $("changeOut").innerHTML=
+  row("Change each week","Based on your stocking level",cp.pct+"% · "+fmt(cp.litres,1)+" L")+
+  row("Conditioner for that water","At 1 ml per 10 L — always follow your bottle",fmt(cp.cond,1)+" ml")+
+  row("Last change","Tap the button below when you do one",S.lastChange)+
+  row("Next due","Seven days after the last",nc.date.toISOString().slice(0,10));
+ $("testRows").innerHTML=S.tests.slice().reverse().map(function(t,i){
+   var r=testReading(t),idx=S.tests.length-1-i;
+   return "<tr><td>"+t.d+"</td><td>"+t.ph+"</td><td>"+t.nh3+"</td><td>"+t.no2+"</td><td>"+t.no3+'</td><td><span class="pill '+r.k+'">'+(r.k==="good"?"Stable":r.k==="warn"?"Watch":"Act now")+'</span></td><td><button class="btn ghost small" data-del-test="'+idx+'" aria-label="Delete test">Delete</button></td></tr>';
+ }).join("")||'<tr><td colspan="7">No tests logged yet. Your first reading is the baseline everything else is compared to.</td></tr>';
+ document.querySelectorAll("[data-del-test]").forEach(function(b){b.addEventListener("click",function(){S.tests.splice(Number(b.getAttribute("data-del-test")),1);save();render();toast("Test removed.")})});
+ /* feed */
+ $("feedMeals").value=String(S.meals);$("fastDay").value=S.fast;
+ var pinches=c.fish===0?0:Math.max(1,Math.round(c.fish/6));
+ $("feedOut").innerHTML=
+  row("Per meal","A small pinch per ~6 small fish; gone in 2 minutes",c.fish===0?"—":pinches+(pinches===1?" pinch":" pinches"))+
+  row("Schedule",S.meals+" meal(s) a day, lights-on hours",S.meals+"× daily")+
+  row("Fasting day","A weekly rest keeps water cleaner and fish keener",S.fast)+
+  row("Treats","Frozen bloodworm / daphnia, thawed, twice a week","2× weekly");
+ /* budget */
+ var total=0,left=0;
+ SETUP.forEach(function(it){total+=it.price;if(!S.owned[it.id])left+=it.price});
+ $("budgetOut").innerHTML=
+  row("Full setup estimate","Everything on the checklist","₹"+fmt(total))+
+  row("Still to buy","Items you have not ticked","₹"+fmt(left))+
+  row("Already owned","Ticked items","₹"+fmt(total-left))+
+  row("Running cost hint","Food, conditioner, electricity, test refills","₹300–600 / month");
+ document.querySelectorAll("[data-own]").forEach(function(cb){cb.checked=!!S.owned[cb.getAttribute("data-own")];cb.closest("li").querySelector(".lab").classList.toggle("done",cb.checked)});
+ save();
+}
+/* build static lists */
+$("speciesGrid").innerHTML=SPECIES.map(function(sp){
+ return '<article class="sp"><h3>'+sp.name+'</h3><p class="meta">Adult '+sp.cm+' cm · needs '+sp.min+'+ L · '+sp.tMin+'–'+sp.tMax+' °C · '+sp.temper+(sp.school>1?" · keep "+sp.school+"+":"")+'</p><p class="meta">'+sp.note+'</p><div class="stepper"><button data-dec="'+sp.id+'" aria-label="Remove one '+sp.name+'">−</button><b data-count="'+sp.id+'">0</b><button data-inc="'+sp.id+'" aria-label="Add one '+sp.name+'">+</button></div></article>';
+}).join("");
+document.querySelectorAll("[data-inc]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-inc");S.stock[id]=Math.min(60,(S.stock[id]||0)+1);S.samples=false;render()})});
+document.querySelectorAll("[data-dec]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-dec");S.stock[id]=Math.max(0,(S.stock[id]||0)-1);S.samples=false;render()})});
+$("presets").innerHTML=PRESETS.map(function(p,i){return '<button class="btn ghost small" data-preset="'+i+'">'+p.n+"</button>"}).join("");
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){var p=PRESETS[Number(b.getAttribute("data-preset"))];S.L=p.L;S.W=p.W;S.H=p.H;render();toast(p.n+" loaded — about "+fmt(usable())+" usable litres.")})});
+$("setupList").innerHTML=SETUP.map(function(it){return '<li><input type="checkbox" data-own="'+it.id+'" id="own-'+it.id+'"><label class="lab" for="own-'+it.id+'">'+it.label+'</label><b>₹'+fmt(it.price)+"</b></li>"}).join("");
+document.querySelectorAll("[data-own]").forEach(function(cb){cb.addEventListener("change",function(){S.owned[cb.getAttribute("data-own")]=cb.checked;render()})});
+$("guideList").innerHTML=GUIDES.map(function(g){return "<details><summary>"+g.t+"</summary><p>"+g.b+"</p></details>"}).join("");
+["inL","inW","inH"].forEach(function(id){$(id).addEventListener("input",function(){S.L=Number($("inL").value);S.W=Number($("inW").value);S.H=Number($("inH").value);render()})});
+$("didChange").addEventListener("click",function(){S.lastChange=new Date().toISOString().slice(0,10);render();toast("Water change logged. Next one in seven days.")});
+$("addTest").addEventListener("click",function(){
+ var t={d:new Date().toISOString().slice(0,10),ph:Number($("tPh").value),nh3:Number($("tNh3").value),no2:Number($("tNo2").value),no3:Number($("tNo3").value)};
+ if([t.ph,t.nh3,t.no2,t.no3].some(function(v){return isNaN(v)||v<0})){toast("Please enter numbers for all four readings.");return}
+ S.tests.push(t);var r=testReading(t);
+ $("testVerdict").innerHTML='<ul class="warnList"><li class="'+r.k+'">'+r.t+"</li></ul>";
+ render();toast("Test logged.");
+});
+$("feedMeals").addEventListener("change",function(){S.meals=Number($("feedMeals").value);render()});
+$("fastDay").addEventListener("change",function(){S.fast=$("fastDay").value;render();toast("Fasting day set to "+S.fast+".")});
+$("copyBtn").addEventListener("click",function(){
+ var c=stockCalc(),cp=changePlan(c);
+ var lines=["My TankKit plan","Tank: "+S.L+"×"+S.W+"×"+S.H+" cm · about "+fmt(usable(),1)+" usable litres",
+ "Fish: "+(c.chosen.map(function(x){return x.n+"× "+x.sp.name}).join(", ")||"none yet"),
+ "Stocking: "+fmt(c.pct)+"% · Weekly change: "+cp.pct+"% ("+fmt(cp.litres,1)+" L)",
+ "Feeding: "+S.meals+" meal(s)/day, fasting on "+S.fast];
+ var txt=lines.join("\n");
+ function done(){toast("Tank plan copied.")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){toast(txt)})}else{toast(txt)}
+});
+$("samplesBtn").addEventListener("click",function(){S.stock={};S.samples=false;render();toast("Sample fish removed. Build your own community.")});
+var eraseArmed=false;
+$("eraseBtn").addEventListener("click",function(){
+ if(!eraseArmed){eraseArmed=true;$("eraseBtn").textContent="Tap again to erase all";setTimeout(function(){eraseArmed=false;$("eraseBtn").textContent="Erase everything"},3500);return}
+ try{localStorage.removeItem(KEY)}catch(e){}
+ S=seed();S.stock={};S.tests=[];S.owned={};S.samples=false;eraseArmed=false;$("eraseBtn").textContent="Erase everything";render();toast("Everything erased. A clean, empty tank.");
+});
+/* intro */
+(function(){
+ var title="TankKit",el=$("introTitle");
+ title.split("").forEach(function(ch,i){var s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(i*0.09)+"s";el.appendChild(s)});
+ for(var i=0;i<26;i++){var b=document.createElement("div");b.className="bubble";var sz=6+Math.random()*26;b.style.width=sz+"px";b.style.height=sz+"px";b.style.left=(Math.random()*100)+"%";b.style.animationDuration=(4+Math.random()*6)+"s";b.style.animationDelay=(Math.random()*3)+"s";$("intro").appendChild(b)}
+ var quick=S.seen;
+ function hide(){$("intro").classList.add("hide");if(!S.seen){S.seen=true;save();startCoach()}}
+ $("intro").addEventListener("click",hide);
+ $("intro").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();hide()}});
+ setTimeout(hide,quick?1400:3600);
+})();
+/* coach */
+var COACH=[
+ {t:"Start with the glass",b:"Set your tank size at the top. Every other number — heater, filter, fish — flows from those litres."},
+ {t:"Then choose fish that fit",b:"In Midwater, add fish and watch the ring. TankKit warns you about crowding, cold water and bad tempers before money changes hands."},
+ {t:"Finally, keep the rhythm",b:"Log a water test, tap when you change water, and let the weekly reminder keep the tank sweet."}
+];
+var coachI=0;
+function startCoach(){coachI=0;showCoach()}
+function showCoach(){if(coachI>=COACH.length){$("coach").hidden=true;return}$("coach").hidden=false;$("coachTitle").textContent=COACH[coachI].t;$("coachBody").textContent=COACH[coachI].b;$("coachNext").textContent=coachI===COACH.length-1?"Start planning":"Next"}
+$("coachNext").addEventListener("click",function(){coachI++;showCoach()});
+$("coachSkip").addEventListener("click",function(){$("coach").hidden=true});
+/* bubbles canvas */
+(function(){
+ var cv=$("bubbles"),ctx=null;try{ctx=cv.getContext("2d")}catch(e){}
+ if(!ctx)return;
+ var bs=[];function size(){cv.width=cv.offsetWidth||900;cv.height=cv.offsetHeight||520}
+ size();window.addEventListener("resize",size);
+ for(var i=0;i<42;i++)bs.push({x:Math.random(),y:Math.random(),r:1+Math.random()*4,s:.0006+Math.random()*.0016,w:Math.random()*6.28});
+ (function tick(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  bs.forEach(function(b){b.y-=b.s;if(b.y<-.02){b.y=1.02;b.x=Math.random()}
+   var x=(b.x+Math.sin(t/900+b.w)*.008)*cv.width,y=b.y*cv.height;
+   ctx.beginPath();ctx.arc(x,y,b.r,0,6.29);ctx.strokeStyle="rgba(255,238,200,.55)";ctx.lineWidth=1.2;ctx.stroke();
+   ctx.beginPath();ctx.arc(x-b.r*.35,y-b.r*.35,b.r*.3,0,6.29);ctx.fillStyle="rgba(255,255,255,.7)";ctx.fill();});
+  requestAnimationFrame(tick);
+ })(0);
+})();
+/* reveal on scroll */
+if("IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
+render();
+window.TankKit={state:function(){return S},litres:litres,usable:usable,stockCalc:stockCalc,warnings:warnings,changePlan:changePlan,testReading:testReading,heaterWatts:heaterWatts,SPECIES:SPECIES};
+</script>
+</body>
+</html>
