@@ -11,3 +11,5 @@ sitemap.xml         sitemap
 LICENSE             MIT
 README.md           this project, explained
 CHANGELOG.md        release notes
+
+README sections: features, design, sample data, tech, QA, disclaimer.
