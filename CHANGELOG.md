@@ -8,3 +8,4 @@
 - Cinematic bubble intro (tap to skip, quick on return), depth-layer layout,
   warm editorial palette, AI-generated photography with Ken Burns drift.
 - QA: 50/50 headless jsdom assertions, node --check clean, zero uncaught errors.
+- Polish: theme-color and Open Graph meta tags.
