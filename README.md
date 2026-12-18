@@ -89,3 +89,10 @@ conditioner.
 
 
 Built as one of three helpful web apps shipped on 2026-12-18.
+
+
+
+
+## Screenshots
+
+Open the live link — the hero is the screenshot that matters.
